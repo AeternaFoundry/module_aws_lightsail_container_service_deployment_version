@@ -30,5 +30,12 @@ resource "aws_lightsail_container_service_deployment_version" "lightsail_contain
       }
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 

@@ -21,6 +21,8 @@ Optional:
             - success_codes (optional)
             - timeout_seconds (optional)
             - unhealthy_threshold (optional)
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
@@ -44,6 +46,9 @@ EOT
         timeout_seconds     = optional(number)
         unhealthy_threshold = optional(number)
       })
+    }))
+    timeouts = optional(object({
+      create = optional(string)
     }))
   }))
   validation {
